@@ -28,19 +28,6 @@ jobs:
           - windows-latest
         arch:
           - default
-        include:
-          # On Windows, julia-runtest internally hard-codes shell: bash for its test step
-          # (confirmed from the action.yml source: "steps: Run the package tests ... shell: bash").
-          # On Windows runners, bash = git-bash/mSys → julia runs with MSys socket-backed stdio,
-          # which Windows CreateProcessW rejects ("could not spawn ... EBADF/ENOTSUP") the moment
-          # Julia spawns a subprocess (the JustSayItRecipes tests spawn julia subprocesses for
-          # every test file via test/runtests.jl). Interposing PowerShell between bash and julia
-          # fixes it: PowerShell creates proper native pipe handles for the julia process
-          # (documented behavior for native executables – it never passes MSYS socket handles
-          # through to CreateProcess), so julia's subsequent subprocess spawns succeed.
-          # NOTE: not yet verified for JustSayItRecipes – check this job on the first CI run.
-          - os: windows-latest
-            prefix: pwsh -Command
         exclude:
           - os: macOS-latest
             arch: x86  # 32-bit Julia binaries are not available on macOS
@@ -50,11 +37,18 @@ jobs:
         with:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
+      - name: Isolate Julia environment
+        shell: julia --startup-file=no {0}
+        run: |
+          open(ENV["GITHUB_ENV"], "a") do io
+              println(io, "JULIA_DEPOT_PATH=", joinpath(ENV["RUNNER_TEMP"], "julia-depot"))
+              println(io, "JULIA_LOAD_PATH=", Sys.iswindows() ? "@;@stdlib" : "@:@stdlib")
+          end
       - uses: actions/cache@v5
         env:
           cache-name: cache-artifacts
         with:
-          path: ~/.julia/artifacts
+          path: ${{ env.JULIA_DEPOT_PATH }}/artifacts
           key: ${{ runner.os }}-test-${{ env.cache-name }}-${{ hashFiles('**/Project.toml') }}
           restore-keys: |
             ${{ runner.os }}-test-${{ env.cache-name }}-
@@ -62,8 +56,20 @@ jobs:
             ${{ runner.os }}-
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
-        with:
-          prefix: ${{ matrix.prefix }}
+        if: runner.os != 'Windows'
+      - name: Run package tests (Windows)
+        if: runner.os == 'Windows'
+        shell: julia --color=yes --project=@. --startup-file=no {0}
+        run: |
+          using Pkg
+          Pkg.test(; coverage=true, julia_args=["--check-bounds=yes", "--compiled-modules=yes", "--depwarn=yes"])
+      - name: Verify JustSayIt is absent
+        shell: julia --color=yes --project=@. --startup-file=no {0}
+        run: |
+          using Pkg
+          @assert all(package.name != "JustSayIt" for package in values(Pkg.dependencies()))
+          @assert isnothing(Base.find_package("JustSayIt"))
+          @assert !isdir(joinpath(first(DEPOT_PATH), "packages", "JustSayIt"))
       - uses: julia-actions/julia-processcoverage@v1
       - uses: codecov/codecov-action@v6
         with:
