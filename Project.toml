@@ -4,8 +4,10 @@ version = "0.1.0"
 authors = ["Samuel Omlin <samuel.omlin@cscs.ch>"]
 
 [deps]
-JustSayIt = "d7252348-293e-4f11-8d42-c8418dda4315"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[weakdeps]
+JustSayIt = "d7252348-293e-4f11-8d42-c8418dda4315"
 
 [compat]
 JustSayIt = "0.4.0"
