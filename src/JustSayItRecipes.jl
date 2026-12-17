@@ -8,9 +8,8 @@ https://github.com/omlins/JustSayItRecipes.jl
 
 # Package usage example.
 ```
-> julia
-julia> using JustSayItRecipes
-julia> JustSayItRecipes.@run("ubuntu_max.jl")
+julia> using JustSayIt, JustSayItRecipes
+julia> JustSayItRecipes.@run("en/essential.jl")
 ```
 """
 module JustSayItRecipes
