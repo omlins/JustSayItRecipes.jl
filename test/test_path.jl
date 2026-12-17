@@ -11,6 +11,9 @@ import JustSayItRecipes: @test_throws_pt
     # Empty string → same as no argument
     @test JustSayItRecipes.@path("") == rp
 
+    # Runtime function behind `@path`, called without argument → same as `recipe_path("")`
+    @test JustSayItRecipes.recipe_path() == rp
+
     # Absolute path → returned unchanged
     @test JustSayItRecipes.@path("/abs/path.jl") == "/abs/path.jl"
 
