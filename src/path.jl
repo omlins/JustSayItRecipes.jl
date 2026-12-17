@@ -7,9 +7,9 @@ Return the absolute path of the recipe `path` within the `recipes` folder of the
 `@path` is intentionally composable with standard Julia file functions, e.g.:
 ```julia
 julia> JustSayItRecipes.@path("myrecipes/new_recipe.jl")     # path of a not-yet-existing recipe
-julia> cp(JustSayItRecipes.@path("ubuntu_max.jl"), JustSayItRecipes.@path("my_ubuntu_commands.jl"))
+julia> cp(JustSayItRecipes.@path("en/essential.jl"), JustSayItRecipes.@path("my_essential.jl"))
 julia> mkpath(JustSayItRecipes.@path("myrecipes"))           # bootstrap a new recipes subfolder
-julia> cd(JustSayItRecipes.@path())                           # change into the recipes folder
+julia> cd(JustSayItRecipes.@path())                          # change into the recipes folder
 ```
 
 !!! note "NOTE: location of the `recipes` folder"
