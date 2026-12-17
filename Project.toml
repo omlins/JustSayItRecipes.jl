@@ -12,3 +12,4 @@ JustSayIt = "d7252348-293e-4f11-8d42-c8418dda4315"
 [compat]
 JustSayIt = "0.4.0"
 Test = "1.11.0"
+julia = "1.11" # The `public` keyword requires Julia 1.11.
