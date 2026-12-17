@@ -7,4 +7,4 @@
 
 To get started with [JustSayIt](https://github.com/omlins/JustSayIt.jl) and JustSayItRecipes, see the [JustSayIt.jl documentation](https://omlins.github.io/JustSayIt.jl).
 
-To run the bundled recipes, install JustSayIt 0.4 and PromptingTools alongside JustSayItRecipes in a separate Julia environment. The package utilities and their unit tests do not require JustSayIt.
+To run the bundled recipes, install JustSayIt 0.4 (and PromptingTools if used) alongside JustSayItRecipes. The package utilities and their unit tests do not require JustSayIt.
