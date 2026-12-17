@@ -50,7 +50,7 @@ excludedfiles = [ "test_excluded.jl" ]
 const STDERR_SUPPRESSION_RULES = ()
 
 function runtests(testfiles=String[]; stop_on_fail=false)
-    exename   = joinpath(Sys.BINDIR, Base.julia_exename())
+    juliacmd  = Base.julia_cmd() # NOTE: julia_cmd() forwards the options of this process (e.g. --code-coverage and --check-bounds set by Pkg.test) to the test processes.
     testdir   = @__DIR__
     projectdir = dirname(testdir)
     istest(f) = endswith(f, ".jl") && startswith(basename(f), "test_")
@@ -70,7 +70,7 @@ function runtests(testfiles=String[]; stop_on_fail=false)
             println("$f")
             continue
         end
-        cmd = `$exename --project=$projectdir --color=yes -O3 --startup-file=no $(joinpath(testdir, f))`
+        cmd = `$juliacmd --project=$projectdir --color=yes -O3 --startup-file=no $(joinpath(testdir, f))`
         stdout_path = tempname()
         stderr_path = tempname()
         stdout_content = ""
