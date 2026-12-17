@@ -1,5 +1,5 @@
 using JustSayIt, JustSayItRecipes
-using PromptingTools
+# using PromptingTools # uncomment if needed
 
 ## 1) COMMAND AND EXECUTABLE INCLUSION
 
