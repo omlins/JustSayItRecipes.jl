@@ -1,5 +1,5 @@
 # NOTE: This file contains many parts that are copied from the file runtests.jl from the Package MPI.jl.
-push!(LOAD_PATH, "../src")
+pushfirst!(LOAD_PATH, dirname(@__DIR__))
 
 const PREIMPORT_STDERR_SUPPRESSION_RULES = ()
 
@@ -52,7 +52,7 @@ const STDERR_SUPPRESSION_RULES = ()
 function runtests(testfiles=String[]; stop_on_fail=false)
     exename   = joinpath(Sys.BINDIR, Base.julia_exename())
     testdir   = @__DIR__
-    projectdir = joinpath(testdir, "test_toml")
+    projectdir = dirname(testdir)
     istest(f) = endswith(f, ".jl") && startswith(basename(f), "test_")
     testfiles = isempty(testfiles) ? sort(filter(istest, vcat([joinpath.(root, files) for (root, dirs, files) in walkdir(testdir)]...))) : testfiles
 
