@@ -3,8 +3,12 @@
 [![CI](https://github.com/omlins/JustSayItRecipes.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/omlins/JustSayItRecipes.jl/actions/workflows/CI.yml?query=branch%3Amain)
 [![Coverage](https://codecov.io/gh/omlins/JustSayItRecipes.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/omlins/JustSayItRecipes.jl)
 
-> :warning: This is the official platform for sharing command dictionaries defining the assembly of personalized voice assistants using JustSayIt.jl. A talk on [Quick Assembly of Personalized Voice Assistants with JustSayIt](https://pretalx.com/juliacon2023/talk/review/9MJFPDJV9DR7ANUXPSP9ZWJRFWSE83EY) was presented at JuliaCon 2023 conference.
+> :warning: This is the official platform for sharing command dictionaries defining the assembly of personalized voice assistants using JustSayIt.jl. A talk on "Quick Assembly of Personalized Voice Assistants with JustSayIt" was presented at JuliaCon 2023 conference: [video of the talk](https://www.youtube.com/watch?v=_gpH-mkrdGM), [abstract](https://pretalx.com/juliacon2023/talk/review/9MJFPDJV9DR7ANUXPSP9ZWJRFWSE83EY)
 
-To get started with [JustSayIt](https://github.com/omlins/JustSayIt.jl) and JustSayItRecipes, see the [JustSayIt.jl documentation](https://omlins.github.io/JustSayIt.jl).
+> :warning: JustSayIt was first presented at JuliaCon 2022: [paper](https://doi.org/10.21105/jcon.00121), [video of the talk](https://www.youtube.com/watch?v=W7oQb7pLc04), [abstract](https://pretalx.com/juliacon-2022/talk/H3N8UN)
 
-To run the bundled recipes, install JustSayIt 0.4 (and PromptingTools if used) alongside JustSayItRecipes. The package utilities and their unit tests do not require JustSayIt.
+> :warning: A third talk, "Enhancing Deterministic Voice Control with LLM Interaction", was given at JuliaCon 2025: [video of the talk](https://www.youtube.com/watch?v=vXLIbWyvIGo), [abstract](https://pretalx.com/juliacon-2025/talk/SURQTD)
+
+To get started with [JustSayIt](https://github.com/omlins/JustSayIt.jl) and JustSayItRecipes, see the Quick Start in the [JustSayIt.jl documentation](https://omlins.github.io/JustSayIt.jl):
+[![Preview](https://github.com/omlins/JustSayIt.jl/blob/main/docs/preview.png)](https://omlins.github.io/JustSayIt.jl/)
+
