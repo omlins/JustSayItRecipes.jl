@@ -9,6 +9,6 @@
 
 > :warning: A third talk, "Enhancing Deterministic Voice Control with LLM Interaction", was given at JuliaCon 2025: [video of the talk](https://www.youtube.com/watch?v=vXLIbWyvIGo), [abstract](https://pretalx.com/juliacon-2025/talk/SURQTD)
 
-To get started with [JustSayIt](https://github.com/omlins/JustSayIt.jl) and JustSayItRecipes, see the Quick Start in the [JustSayIt.jl documentation](https://omlins.github.io/JustSayIt.jl):
+To get started with JustSayItRecipes and [JustSayIt](https://github.com/omlins/JustSayIt.jl), see the Quick Start in the [JustSayIt.jl documentation](https://omlins.github.io/JustSayIt.jl):
 [![Preview](https://github.com/omlins/JustSayIt.jl/blob/main/docs/preview.png)](https://omlins.github.io/JustSayIt.jl/)
 
