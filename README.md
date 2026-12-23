@@ -12,3 +12,8 @@
 JustSayItRecipes is also a minimal tool suite for editing and using [JustSayIt](https://github.com/omlins/JustSayIt.jl) recipes. To get started with JustSayItRecipes and [JustSayIt](https://github.com/omlins/JustSayIt.jl), see the Quick Start in the [JustSayIt documentation](https://omlins.github.io/JustSayIt.jl):
 [![Preview](https://github.com/omlins/JustSayIt.jl/blob/main/docs/preview.png)](https://omlins.github.io/JustSayIt.jl/)
 
+## Release automation
+
+TagBot creates draft releases for versions registered in the Julia General registry. After merging workflow changes, open [Actions → TagBot](https://github.com/omlins/JustSayItRecipes.jl/actions/workflows/TagBot.yml), select **Run workflow**, choose `main`, and start a new run instead of re-running an older failure. TagBot checks all registered versions; the `lookback` input has no effect. A new registration is not needed.
+
+GitHub may reject release creation with a 403 if the registered commit's workflow files differ from `main`, even when `DOCUMENTER_KEY` works. In that case, create a short-lived fine-grained personal access token restricted to this repository with **Contents: read and write** and **Workflows: read and write**. Add it as the Actions repository secret `TAGBOT_TOKEN` under **Settings → Secrets and variables → Actions**, then run TagBot again. Without that secret, TagBot uses `GITHUB_TOKEN`. Once the draft is created, remove the secret and revoke the token if it is no longer needed.
