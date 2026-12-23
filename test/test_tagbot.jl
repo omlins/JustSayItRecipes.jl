@@ -1,7 +1,7 @@
 using Test
 
 @testset "TagBot draft releases" begin
-    workflow = read(joinpath(@__DIR__, "..", ".github", "workflows", "TagBot.yml"), String)
+    workflow = replace(read(joinpath(@__DIR__, "..", ".github", "workflows", "TagBot.yml"), String), "\r\n" => "\n")
 
     @test occursin(r"(?m)^  workflow_dispatch:[ \t]*$", workflow)
     @test occursin(r"(?m)^    if: github\.event_name == 'workflow_dispatch' \|\| github\.actor == 'JuliaTagBot'[ \t]*$", workflow)
